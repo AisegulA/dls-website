@@ -5,8 +5,10 @@ from bs4 import BeautifulSoup, NavigableString
 from content import *
 
 OUT = 'out'
-CONTACT_EMAIL = os.environ.get('DLS_EMAIL', '')        # shown on Contact page
+CONTACT_EMAIL = os.environ.get('DLS_EMAIL', '{{DLS_CONTACT}}')  # filled at deploy time from the repository variable DLS_CONTACT
 NEWSLETTER_ACTION = os.environ.get('DLS_NEWSLETTER', '')
+import hashlib
+VER = hashlib.md5(open('assets/site.css','rb').read() + open('assets/site.js','rb').read()).hexdigest()[:8]
 BASE = os.environ.get('DLS_BASE', '').rstrip('/')  # e.g. /dls-website for a github.io preview  # form action URL of the mailing-list provider
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -126,7 +128,7 @@ def page(lang, path, title, body, alt_path=None, desc=None, cur=None, og_image=N
 <link rel="alternate" type="application/rss+xml" title="Digital Legal Studies" href="/blog-feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={VER}">
 </head>
 <body>
 <a class="skip" href="#main">{"Skip to content" if lang == "en" else "İçeriğe geç"}</a>
@@ -145,7 +147,7 @@ def page(lang, path, title, body, alt_path=None, desc=None, cur=None, og_image=N
 <span class="fl"><a href="{url(lang, '/contact/')}">{t['contact']}</a><a href="{url(lang, '/legal/')}">{t['legal']}</a><a href="/blog-feed.xml">RSS</a><a href="https://github.com/AisegulA">GitHub</a></span>
 <small>{t['ft']}</small>
 </div></footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={VER}" defer></script>
 </body>
 </html>
 '''

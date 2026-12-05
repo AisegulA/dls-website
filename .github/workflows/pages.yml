@@ -1,0 +1,36 @@
+# Publishes the site to GitHub Pages. The contact address is not stored in the
+# repository: it comes from the repository variable DLS_CONTACT
+# (Settings > Secrets and variables > Actions > Variables).
+name: Deploy site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fill in the contact address
+        env:
+          DLS_CONTACT: ${{ vars.DLS_CONTACT }}
+        run: |
+          if [ -z "$DLS_CONTACT" ]; then echo "::error::Set the repository variable DLS_CONTACT"; exit 1; fi
+          grep -rl '{{DLS_CONTACT}}' --include='*.html' . | xargs -r sed -i "s|{{DLS_CONTACT}}|${DLS_CONTACT}|g"
+          rm -rf _src .github
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
