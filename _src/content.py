@@ -187,3 +187,31 @@ LEGAL = {
  ('p', 'DLS, tüm kullanıcılarının mahremiyetine saygı gösterir ve onu korur. Kişisel verilerin korunmasına ilişkin politikamız şöyledir:'),
  ('ul', ['İletişim formları aracılığıyla iletilen kişisel veriler (örneğin ad, e-posta) gönüllü olarak sağlanır.', 'Bu bilgiler yalnızca kullanıcı sorularını yanıtlamak veya talep edilmesi hâlinde ilgili proje güncellemelerini paylaşmak için kullanılır.', 'Kişisel veriler güvenli biçimde saklanır, gizli tutulur ve rızanız olmadan üçüncü taraflarla asla paylaşılmaz.', 'DLS hiçbir veriyi satmaz, kiralamaz veya ticari amaçla kullanmaz.', 'Reklam çerezleri veya üçüncü taraf izleme hizmetleri kullanmayız.', 'Yalnızca analiz ve siteyi iyileştirme amacıyla sınırlı, anonim bilgiler (örneğin sayfa ziyaretleri, erişilen ülke) toplarız.', 'Kullanıcılar, bizimle doğrudan iletişime geçerek iletişim bilgilerinin silinmesini her zaman talep edebilir.'])],
 }
+
+# ---------------------------------------------------------------- home page (quiet, text-led)
+HOME = {
+    'en': {
+        'h1': 'Where <em>Law</em> Meets <em>Data</em>',
+        'b2': 'Our research',
+        'fe': 'Foundations',
+        'fp': [
+            'Digital Legal Studies is an open-source academic platform for data-driven legal research. It brings the methods of empirical and computational social science to international and Turkish law.',
+            'The work moves along three lines: turning legal texts such as arbitral awards, treaties and court decisions into structured data; teaching lawyers to read and analyse that data themselves; and publishing short, evidence-based notes on investment arbitration, regulation, and law and technology.',
+            'Everything is built in the open. Code, data and course materials are shared so that others can check, reuse and extend them.',
+        ],
+        'facts': [('Open source', 'Code, data, teaching'), ('Bilingual', 'English and Turkish'), ('Empirical', 'Evidence before opinion')],
+        'we': 'LexComputa', 'ae': 'Guidance', 'be': 'Latest', 'se': 'Newsletter',
+    },
+    'tr': {
+        'h1': 'Hukuk ile <em>verinin</em> buluştuğu yer',
+        'b2': 'Araştırmalarımız',
+        'fe': 'Temeller',
+        'fp': [
+            'Digital Legal Studies, veriye dayalı hukuk araştırmaları için açık kaynaklı bir akademik platformdur. Ampirik ve hesaplamalı sosyal bilim yöntemlerini uluslararası hukuka ve Türk hukukuna taşır.',
+            'Çalışmalar üç hatta ilerler: tahkim kararları, antlaşmalar ve mahkeme kararları gibi hukuki metinleri yapılandırılmış veriye dönüştürmek; hukukçulara bu veriyi kendileri okuyup çözümlemeyi öğretmek; yatırım tahkimi, düzenleme ve hukuk ile teknoloji üzerine kısa, kanıta dayalı notlar yayımlamak.',
+            'Her şey açık biçimde üretilir. Kod, veri ve ders materyalleri, başkalarının denetleyebilmesi, yeniden kullanabilmesi ve geliştirebilmesi için paylaşılır.',
+        ],
+        'facts': [('Açık kaynak', 'Kod, veri, eğitim'), ('İki dilli', 'İngilizce ve Türkçe'), ('Ampirik', 'Önce kanıt, sonra görüş')],
+        'we': 'LexComputa', 'ae': 'Rehberlik', 'be': 'Son yazılar', 'se': 'Bülten',
+    },
+}

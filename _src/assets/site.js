@@ -1,5 +1,6 @@
 (function(){
   document.documentElement.classList.add('js');
+  var hd=document.querySelector('header');function sc(){hd&&hd.classList.toggle('sc',scrollY>8)}addEventListener('scroll',sc,{passive:true});sc();
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}})},{threshold:.1}) : null;
   document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('seen')});
   var list=document.getElementById('posts'); if(!list) return;

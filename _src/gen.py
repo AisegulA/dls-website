@@ -122,26 +122,28 @@ def page(lang, path, title, body, alt_path=None, desc=None, cur=None, og_image=N
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="en" href="{SITE}{en_href}"><link rel="alternate" hreflang="tr" href="{SITE}{tr_href}">
 <meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{d}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website">{og}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="alternate" type="application/rss+xml" title="Digital Legal Studies" href="/blog-feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">{"Skip to content" if lang == "en" else "İçeriğe geç"}</a>
 <header><div class="wrap bar">
-<a class="logo" href="{url(lang, '/')}"><b>DLS</b>Digital Legal Studies</a>
+<a class="logo" href="{url(lang, '/')}"><img src="/assets/dls-mark.png" alt="" width="38" height="34"><span>Digital Legal<br>Studies</span></a>
 <nav aria-label="{'Main' if lang == 'en' else 'Ana menü'}">{nav}
+<a href="{url(lang, '/subscribe/')}"{" class=cur aria-current=page" if cur == 'subscribe' else ""}>{t['subscribe']}</a>
 <span class="lang"><a href="{en_href}" hreflang="en" lang="en"{' aria-current="true"' if lang == 'en' else ''}>EN</a><a href="{tr_href}" hreflang="tr" lang="tr"{' aria-current="true"' if lang == 'tr' else ''}>TR</a></span>
-<a class="sub" href="{url(lang, '/subscribe/')}">{t['subscribe']}</a></nav>
+</nav>
 </div></header>
 <main id="main">
 {body}
 </main>
 <footer><div class="wrap foot">
-<span>{t['ft']}</span>
+<a href="{url(lang, '/')}" aria-label="Digital Legal Studies"><img src="/assets/dls-logo.png" alt="Digital Legal Studies" width="64" height="60"></a>
 <span class="fl"><a href="{url(lang, '/contact/')}">{t['contact']}</a><a href="{url(lang, '/legal/')}">{t['legal']}</a><a href="/blog-feed.xml">RSS</a><a href="https://github.com/AisegulA">GitHub</a></span>
+<small>{t['ft']}</small>
 </div></footer>
 <script src="/assets/site.js" defer></script>
 </body>
@@ -149,6 +151,7 @@ def page(lang, path, title, body, alt_path=None, desc=None, cur=None, og_image=N
 '''
 
 def write(path, s):
+    s = re.sub(r'<div class="sh"( style="[^"]*")?>(<h2>(?:(?!</h2>).)*</h2>(?:<p>(?:(?!</p>).)*</p>)?)', r'<div class="sh"\1><div>\2</div>', s)
     p = os.path.join(OUT, path.lstrip('/'))
     if p.endswith('/'):
         p += 'index.html'
@@ -203,14 +206,16 @@ def build():
     for lang in ('en', 'tr'):
         t = T[lang]
         # home
-        body = f'''<section class="wrap band"><div class="hero"><div>
-<h1>{t['heroH']}</h1><p class="lead">{t['heroP']}</p>
-<div class="cta"><a class="btn fill" href="{url(lang, '/learn/')}">{t['heroB1']}</a><a class="btn" href="{url(lang, '/subscribe/')}">{t['heroB2']}</a></div>
-</div><div class="fig">{fig(lang)}</div></div></section>
-<section class="alt"><div class="wrap band"><div class="sh"><h2>{t['wsH']}</h2><p>{t['wsP']}</p><a href="{url(lang, '/learn/')}">{t['wsL']}</a></div><ol class="steps">{steps(lang)}</ol></div></section>
-<section class="wrap band"><div class="sh"><h2>{t['abH']}</h2><p>{t['abP']}</p><a href="{url(lang, '/people/')}">{t['abL']}</a></div><div class="adv">{board(lang)}</div></section>
-<section class="alt"><div class="wrap band"><div class="sh"><h2>{t['fbH']}</h2><a href="{url(lang, '/blog/')}">{t['fbL']}</a></div><div class="rows">{''.join(post_row(p, lang, True) for p in posts[:3])}</div></div></section>
-<section class="wrap band"><div class="subbox"><div><h2>{t['sbH']}</h2><p>{t['sbP']}</p></div><a class="btn fill" href="{url(lang, '/subscribe/')}">{t['subscribe']}</a></div></section>'''
+        h = HOME[lang]
+        body = f'''<section class="wrap hero"><img class="mark rv" src="/assets/dls-mark.png" alt="" width="72" height="64"><span class="eye">Digital Legal Studies</span>
+<h1>{h['h1']}</h1><p class="lead">{t['heroP']}</p>
+<div class="cta"><a class="btn" href="{url(lang, '/learn/')}">{t['heroB1']}</a><a class="btn" href="{url(lang, '/research/')}">{h['b2']}</a></div><span class="down" aria-hidden="true"></span></section>
+<section class="alt"><div class="wrap band two"><div><span class="eye">{h['fe']}</span><h2>Digital Legal <em>Studies.</em></h2><hr class="rule"></div>
+<div>{''.join(f'<p>{x}</p>' for x in h['fp'])}<div class="facts">{''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in h['facts'])}</div></div></div></section>
+<section class="wrap band"><div class="sh"><div><span class="eye">{h['we']}</span><h2>{t['wsH']}</h2><p>{t['wsP']}</p></div><a href="{url(lang, '/learn/')}">{t['wsL']}</a></div><ol class="steps">{steps(lang)}</ol></section>
+<section class="alt"><div class="wrap band"><div class="sh"><div><span class="eye">{h['ae']}</span><h2>{t['abH']}</h2><p>{t['abP']}</p></div><a href="{url(lang, '/people/')}">{t['abL']}</a></div><div class="adv">{board(lang)}</div></div></section>
+<section class="wrap band"><div class="sh"><div><span class="eye">{h['be']}</span><h2>{t['fbH']}</h2></div><a href="{url(lang, '/blog/')}">{t['fbL']}</a></div><div class="rows">{''.join(post_row(p, lang) for p in posts[:3])}</div></section>
+<section class="alt"><div class="wrap band subbox"><span class="eye">{h['se']}</span><h2>{t['sbH']}</h2><p>{t['sbP']}</p><a class="btn fill" href="{url(lang, '/subscribe/')}">{t['subscribe']}</a></div></section>'''
         write(url(lang, '/'), page(lang, '/', '', body))
         # learn
         trc = ''
@@ -251,7 +256,7 @@ def build():
         else:
             form = f'<p class="note">{"To subscribe, write to" if lang == "en" else "Abone olmak için yazın:"} <a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a></p>'
         body = f'<section class="wrap band narrow"><h1 class="pt">{t["sbH"]}</h1><p class="lead">{t["suP"]}</p>{form}</section>'
-        write(url(lang, '/subscribe/'), page(lang, '/subscribe/', t['subscribe'], body))
+        write(url(lang, '/subscribe/'), page(lang, '/subscribe/', t['subscribe'], body, cur='subscribe'))
         # contact
         body = f'<section class="wrap band narrow"><h1 class="pt">{t["ctH"]}</h1><p class="lead">{t["ctP"]}</p><p class="big"><a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a></p></section>'
         write(url(lang, '/contact/'), page(lang, '/contact/', t['contact'], body))
