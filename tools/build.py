@@ -113,9 +113,10 @@ def display_title(p):
     return inline(p.get('display_title') or p['title'])
 
 def journal_entry(p, P=''):
+    # Not loading="lazy": the design hides .journal-photo until it has loaded, and browsers never lazy-load hidden images.
     img = ''
     if p.get('cover'):
-        img = (f'<img alt="{e(p.get("cover_alt", ""))}" class="journal-photo" loading="lazy" onerror="this.hidden=true" '
+        img = (f'<img alt="{e(p.get("cover_alt", ""))}" class="journal-photo" decoding="async" onerror="this.hidden=true" '
                f'onload="this.classList.add(\'is-loaded\')" src="{P}{p["cover"].lstrip("/")}"/>')
     return (f'<article class="journal-entry">{img}<span class="eyebrow muted">{e(label(p))}</span>'
             f'<h3><a href="{P}post/{p["slug"]}/">{display_title(p)}</a></h3>'
