@@ -83,6 +83,6 @@ CNAME `en` ve `tr` (Wix'in eski dil alt alan adları; `cdn3.wixdns.net`), ad sun
 
 **Geri dönmek için:** A kayıtlarını eski üç değere, `www` CNAME'i `cdn3.wixdns.net` değerine çevir,
 dördüncü A kaydını (185.199.111.153) sil; GitHub → Settings → Pages → Custom domain → Remove.
-Wix sitesi yayından kaldırıldıysa Wix editöründe tekrar Publish.
+Wix sitesi 6 Aralık 2026’da yayından kaldırıldı (Unpublish); geri dönmek için Wix editöründe tekrar Publish.
 
 Alan adı Wix'te kayıtlı; yenileme: 13 Mayıs 2027. Wix site paketi iptal edilse bile alan adı yenilemesi sürmeli.
