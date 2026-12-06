@@ -60,7 +60,8 @@ Durum: **yayında** (6 Aralık 2026): https://www.digitallegalstudies.com — Gi
 2. Wix DNS'te yalnızca `www` CNAME → `aisegula.github.io` ve kök alan için GitHub'ın 4 A kaydı.
    **MX ve TXT (e-posta) kayıtlarına dokunulmaz.**
 3. HTTPS sertifikası çıkınca "Enforce HTTPS".
-3b. Google Search Console'da alan adını doğrula ve `https://www.digitallegalstudies.com/sitemap.xml` adresini gönder.
+3b. [x] Google Search Console: alan adı doğrulandı (6 Aralık 2026, aiseakkyn@gmail.com hesabı; Wix DNS'e
+    `google-site-verification=…` TXT kaydı eklendi — silinmemeli), site haritası gönderildi.
 4. **Geri dönüş:** DNS kayıtlarını eski Wix değerlerine döndürmek siteyi birkaç saat içinde Wix'e geri alır.
    Değiştirmeden önce mevcut DNS kayıtlarının ekran görüntüsü alınacak.
 5. Wix planı, yeni site en az birkaç hafta sorunsuz çalıştıktan sonra yenileme tarihinde iptal edilir.
