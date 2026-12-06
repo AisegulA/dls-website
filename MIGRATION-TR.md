@@ -1,7 +1,6 @@
 # Wix → GitHub taşıma kontrol listesi
 
-Durum: **önizleme**. Canlı Wix sitesi, alan adı ve DNS değiştirilmedi.
-Önizleme: https://aisegula.github.io/dls-website/
+Durum: **yayında** (6 Aralık 2026): https://www.digitallegalstudies.com — GitHub Pages.
 
 ## Tamamlananlar
 - [x] Onaylı tasarım (`site/index.html`) birebir korunuyor. Build yalnızca Journal bölümündeki iki
@@ -70,3 +69,20 @@ Durum: **önizleme**. Canlı Wix sitesi, alan adı ve DNS değiştirilmedi.
 GitHub Pages sunucu tarafında 301 yönlendirmesi yapamıyor. Eski adresler tarayıcıda anında yönleniyor
 ve arama motorlarına doğru adres canonical etiketiyle bildiriliyor. Yazı adresleri zaten aynı kaldığı için
 SEO açısından kritik bir kayıp beklenmiyor.
+
+## 6 Aralık 2026 — alan adı taşındı (geri dönüş bilgisi)
+Değiştirilen kayıtlar (Wix → Domains → Manage DNS Records):
+
+| Kayıt | Eski değer (Wix) | Yeni değer (GitHub Pages) |
+|---|---|---|
+| A `digitallegalstudies.com` | 185.230.63.107, 185.230.63.186, 185.230.63.171 | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 |
+| CNAME `www` | cdn3.wixdns.net | aisegula.github.io |
+
+Dokunulmayanlar: MX (Google Workspace, 5 kayıt), TXT (SPF `v=spf1 include:_spf.google.com ~all`),
+CNAME `en` ve `tr` (Wix'in eski dil alt alan adları; `cdn3.wixdns.net`), ad sunucuları ns12/ns13.wixdns.net.
+
+**Geri dönmek için:** A kayıtlarını eski üç değere, `www` CNAME'i `cdn3.wixdns.net` değerine çevir,
+dördüncü A kaydını (185.199.111.153) sil; GitHub → Settings → Pages → Custom domain → Remove.
+Wix sitesi yayından kaldırıldıysa Wix editöründe tekrar Publish.
+
+Alan adı Wix'te kayıtlı; yenileme: 13 Mayıs 2027. Wix site paketi iptal edilse bile alan adı yenilemesi sürmeli.
