@@ -44,8 +44,9 @@ Durum: **önizleme**. Canlı Wix sitesi, alan adı ve DNS değiştirilmedi.
       ayrı sayfalar olarak taşınsın mı, yoksa tek sayfadaki bölümler yeterli mi? (Şu an bölümlere yönleniyor.)
 - [ ] Wix abone listesi: Wix'te 4 kişi var; bir bülten servisi seçilince taşınacak.
 - [ ] Wix iletişim formu kapanacak; yerine e-posta bağlantısı ya da bir form servisi gelecek.
-- [ ] Footer'daki "Unpublished design prototype" ve "Current website" ifadeleri, People bölümündeki
-      "Original team profiles and photographs" bağlantısı kaldırılacak.
+- [ ] Footer'daki "Unpublished design prototype" ifadesi kaldırılacak.
+      ("Current website", "Original team profiles and photographs" ve Legal Text Engineering altındaki
+      yanlış LexComputa bağlantısı 6 Aralık'ta kaldırıldı.)
 - [ ] Google Fonts yerine yazı tipleri siteden sunulabilir (isteğe bağlı).
 
 ## Alan adı taşıma (yalnızca senin onayınla)
