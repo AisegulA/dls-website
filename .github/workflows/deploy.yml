@@ -1,0 +1,43 @@
+# Builds the site from site/ + content/ and publishes it with GitHub Pages.
+# Runs on every change to main (for example after adding a post in content/posts/).
+name: Build and publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install markdown python-frontmatter
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Build
+        env:
+          # Optional repository variable (Settings > Secrets and variables > Actions > Variables).
+          # When set, "Get in touch" becomes an e-mail link instead of the Wix contact page.
+          DLS_CONTACT_EMAIL: ${{ vars.DLS_CONTACT_EMAIL }}
+        run: python3 tools/build.py --base "${{ steps.pages.outputs.base_path }}"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
