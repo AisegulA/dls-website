@@ -26,6 +26,21 @@ e = lambda s: html.escape(str(s), quote=True)
 ap = argparse.ArgumentParser()
 ap.add_argument('--base', default='', help='URL path the site is served under, e.g. /dls-website on github.io')
 BASE = ap.parse_args().base.rstrip('/')
+PREVIEW = bool(BASE)  # served under a sub-path (github.io preview): keep it out of search engines until the real domain is used
+import json
+SITE_NAME = 'Digital Legal Studies'
+
+def icons(P):
+    return (f'<link rel="icon" href="{P}assets/icons/favicon.ico" sizes="any"/><link rel="icon" type="image/png" href="{P}assets/icons/favicon-32.png"/>'
+            f'<link rel="apple-touch-icon" href="{P}assets/icons/apple-touch-icon.png"/>'
+            + ('<meta name="robots" content="noindex"/>' if PREVIEW else ''))
+
+def jsonld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+
+ORG = {'@type': 'Organization', '@id': DOMAIN + '/#organization', 'name': SITE_NAME, 'alternateName': 'DLS', 'url': DOMAIN + '/',
+       'logo': {'@type': 'ImageObject', 'url': DOMAIN + '/assets/icons/icon-512.png', 'width': 512, 'height': 512},
+       'founder': {'@type': 'Person', 'name': 'Aişe Gül Akkoyun'}}
 
 # ------------------------------------------------------------------ content
 def md_html(text):
@@ -127,16 +142,26 @@ grid_open = '<div class="journal-grid reveal">'
 old_grid = between(index, grid_open, '</article></div>')
 home = index.replace(old_grid, grid_open + ''.join(journal_entry(p) for p in posts[:2]) + '</div>')
 home = localise(home, '')
+home_desc = re.search(r'<meta content="([^"]*)" name="description"/>', home).group(1)
+home_head = (f'<link href="{DOMAIN}/" rel="canonical"/>' + icons('') +
+    f'<link rel="alternate" type="application/rss+xml" title="DLS Journal" href="blog-feed.xml"/>'
+    f'<meta property="og:site_name" content="{SITE_NAME}"/><meta property="og:type" content="website"/><meta property="og:url" content="{DOMAIN}/"/>'
+    f'<meta property="og:title" content="{SITE_NAME} — Where law meets data"/><meta property="og:description" content="{home_desc}"/>'
+    f'<meta property="og:image" content="{DOMAIN}/assets/icons/social-card.jpg"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>'
+    f'<meta name="twitter:card" content="summary_large_image"/>'
+    + jsonld({'@context': 'https://schema.org', '@graph': [ORG, {'@type': 'WebSite', '@id': DOMAIN + '/#website', 'name': SITE_NAME,
+              'alternateName': 'DLS', 'url': DOMAIN + '/', 'publisher': {'@id': DOMAIN + '/#organization'}, 'inLanguage': 'en'}]}))
+home = home.replace(f'<meta content="{home_desc}" name="description"/>', f'<meta content="{home_desc}" name="description"/>' + home_head, 1)
 
 # ------------------------------------------------------------------ shared page shell
-def shell(P, title, desc, path, body, og_image=None, og_type='website'):
+def shell(P, title, desc, path, body, og_image=None, og_type='website', extra_head=''):
     canon = DOMAIN + path
-    og = f'<meta property="og:image" content="{DOMAIN}{og_image}"/>' if og_image else ''
+    og = f'<meta property="og:image" content="{DOMAIN}{og_image or "/assets/icons/social-card.jpg"}"/>'
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#F3F0E7" name="theme-color"/>
 <title>{e(title)}</title><meta content="{e(desc)}" name="description"/><link href="{canon}" rel="canonical"/>
 <meta property="og:title" content="{e(title)}"/><meta property="og:description" content="{e(desc)}"/><meta property="og:type" content="{og_type}"/><meta property="og:url" content="{canon}"/><meta property="og:site_name" content="Digital Legal Studies"/>{og}<meta name="twitter:card" content="summary_large_image"/>
-<link rel="icon" href="{P}assets/dls-logo.png"/><link rel="alternate" type="application/rss+xml" title="DLS Journal" href="{P}blog-feed.xml"/>
+{icons(P)}{extra_head}<link rel="alternate" type="application/rss+xml" title="DLS Journal" href="{P}blog-feed.xml"/>
 {fonts}
 <link href="{P}assets/dls-base.css" rel="stylesheet"/><link href="{P}assets/journal.css" rel="stylesheet"/></head><body class="subpage">
 <a class="skip" href="#main">Skip to content</a>
@@ -183,7 +208,15 @@ for i, p in enumerate(posts):
 <div class="more"><a class="link" href="{P}blog/">All journal entries <span aria-hidden="true" class="arrow">↘</span></a></div>
 </div></article>'''
     write(f'/post/{p["slug"]}/', shell(P, f'{p["title"]} — Digital Legal Studies', p.get('summary') or p['title'], f'/post/{p["slug"]}', body,
-                                        og_image=p.get('cover') or None, og_type='article'))
+                                        og_image=p.get('cover') or None, og_type='article',
+                                        extra_head=f'<meta property="article:published_time" content="{p["date"].isoformat()}"/>' + jsonld({
+                                            '@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': p['title'],
+                                            'description': p.get('summary', ''), 'datePublished': p['date'].isoformat(),
+                                            'author': {'@type': 'Person', 'name': p.get('author', '')},
+                                            'publisher': ORG, 'mainEntityOfPage': f'{DOMAIN}/post/{p["slug"]}',
+                                            **({'image': DOMAIN + p['cover']} if p.get('cover') else {}),
+                                            **({'keywords': ', '.join(p['tags'])} if p['tags'] else {}),
+                                            **({'articleSection': p['category']} if p.get('category') else {})})))
 
 # journal index (/blog/ keeps the Wix address)
 P = '../'

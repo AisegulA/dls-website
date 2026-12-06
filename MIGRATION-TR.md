@@ -20,6 +20,10 @@ Durum: **önizleme**. Canlı Wix sitesi, alan adı ve DNS değiştirilmedi.
       `/contact`, `/about-7-1`, kategori sayfaları) ana sayfadaki ilgili bölüme yönleniyor.
       Alan adı taşındığında ölü bağlantı ya da döngü oluşmuyor.
 - [x] Site haritası, robots.txt, 404 sayfası, paylaşım önizlemeleri (og:), canonical adresler.
+- [x] SEO: sekmede ve Google sonuçlarında görünen DLS simgesi (favicon), Google için kurum ve site adı
+      bilgisi (Organization + WebSite yapılandırılmış verisi; ad "Digital Legal Studies", kısa ad "DLS"),
+      her yazı için BlogPosting verisi (başlık, tarih, yazar, görsel), 1200×630 paylaşım görseli.
+      Önizleme adresi (github.io) arama motorlarına kapalı (noindex); gerçek alan adına geçince otomatik açılır.
 - [x] Testler: 1440 / 1024 / 768 / 390 / 320 px'de taşma yok; klavye odağı ve dokunmatik ekranda
       renk davranışı doğru; azaltılmış hareket tercihine uyuluyor; 30 sayfa ve 44 dosyada kırık iç bağlantı yok.
 
@@ -57,6 +61,7 @@ Durum: **önizleme**. Canlı Wix sitesi, alan adı ve DNS değiştirilmedi.
 2. Wix DNS'te yalnızca `www` CNAME → `aisegula.github.io` ve kök alan için GitHub'ın 4 A kaydı.
    **MX ve TXT (e-posta) kayıtlarına dokunulmaz.**
 3. HTTPS sertifikası çıkınca "Enforce HTTPS".
+3b. Google Search Console'da alan adını doğrula ve `https://www.digitallegalstudies.com/sitemap.xml` adresini gönder.
 4. **Geri dönüş:** DNS kayıtlarını eski Wix değerlerine döndürmek siteyi birkaç saat içinde Wix'e geri alır.
    Değiştirmeden önce mevcut DNS kayıtlarının ekran görüntüsü alınacak.
 5. Wix planı, yeni site en az birkaç hafta sorunsuz çalıştıktan sonra yenileme tarihinde iptal edilir.

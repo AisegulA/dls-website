@@ -49,3 +49,23 @@ Hata mesajı hangi dosyada neyin eksik olduğunu sade bir İngilizceyle söyler
   sayfasından önceki sürümü açıp içeriği geri yapıştırman yeterli.
 - Tüm sitenin yedeği: depo sayfasında **Code → Download ZIP**. Yazılar düz Markdown olduğu
   için başka herhangi bir sisteme de taşınabilir.
+
+# Sitenin geri kalanını düzenlemek
+
+Her şey **github.com → AisegulA/dls-website** deposunda. GitHub hesabınla giriş yapman yeterli.
+Bir dosyayı açıp sağ üstteki **kalem (Edit)** simgesine bas, değiştir, **Commit changes** de.
+1–2 dakika sonra site güncellenir. Daha rahat bir editör istersen depo sayfasında klavyeden
+**.** (nokta) tuşuna bas; tarayıcıda tam bir düzenleyici açılır.
+
+| Neyi değiştirmek istiyorsun? | Hangi dosya |
+|---|---|
+| Ana sayfadaki metinler (başlıklar, paragraflar, bölümler) | `site/index.html` (Ctrl+F ile metni bul; yalnızca `>` ile `<` arasındaki yazıyı değiştir) |
+| Kişi adı, unvanı, kurumu | `site/index.html` → "Research team" / "Advisory board" |
+| Kişi fotoğrafı | `site/assets/people/` içindeki aynı adlı dosyayı yenisiyle değiştir (400×500 px) |
+| Kişinin LinkedIn bağlantısı | `site/assets/people-data.js` ve `site/index.html` |
+| Publications, Databases, LexComputa | `content/pages/publications.md`, `databases.md`, `lexcomputa.md` |
+| Disclaimer | `content/pages/disclaimer.md` |
+| Blog yazıları | `content/posts/` (yukarıdaki rehber) |
+| Sekme simgesi ve paylaşım görseli | `site/assets/icons/` |
+
+Emin olmadığın bir değişiklikte bana dosya adını söylemen yeterli; düzenlemeyi ben yaparım.
