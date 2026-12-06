@@ -40,8 +40,11 @@ Durum: **önizleme**. Canlı Wix sitesi, alan adı ve DNS değiştirilmedi.
 - [ ] **Logo master dosyası** (vektör). Şu an ekran görüntüsünden alınan logo kullanılıyor.
 
 ## Alan adı taşınmadan önce yapılacaklar
-- [ ] Projects, Publications, Databases, LexComputa ve About sayfalarının içerikleri yeni siteye
-      ayrı sayfalar olarak taşınsın mı, yoksa tek sayfadaki bölümler yeterli mi? (Şu an bölümlere yönleniyor.)
+- [x] Publications (20 kitap kapaklarıyla + 47 makale), Databases (17 kaynak) ve LexComputa sayfaları
+      Wix'teki metinleriyle aynı adreslere taşındı: `/publications`, `/databases`, `/lexcomputa`.
+      Ana sayfadaki bağlantılar artık bu sayfalara gidiyor. (Wix'te bozuk görünen bir kitap künyesi düzeltildi:
+      Leeuw & Schmeets, *Empirical Legal Research: A Guidance Book for Lawyers, Legislators and Regulators*.)
+- [x] Projects sayfasına giden bağlantılar senin isteğinle kaldırıldı.
 - [ ] Wix abone listesi: Wix'te 4 kişi var; bir bülten servisi seçilince taşınacak.
 - [ ] Wix iletişim formu kapanacak; yerine e-posta bağlantısı ya da bir form servisi gelecek.
 - [ ] Footer'daki "Unpublished design prototype" ifadesi kaldırılacak.

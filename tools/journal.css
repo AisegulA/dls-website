@@ -57,3 +57,20 @@
 }
 @media(prefers-reduced-motion:reduce){.jrow{transition:none}}
 @media print{.top,.footer,.post-nav,.chips{display:none}}
+
+/* resource pages: book shelf and link tables */
+.prose.wide{max-width:1100px}
+.shelf-wrap{margin:0 0 clamp(50px,6vw,90px)}
+.shelf-h{font-size:clamp(32px,3.1vw,44px);margin-bottom:30px;padding-top:18px;border-top:1px solid var(--rule)}
+.shelf{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:40px 28px}
+.book img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;object-position:bottom;margin-bottom:14px}
+.book cite{display:block;font:400 italic 19px/1.2 var(--serif)}
+.book small{display:block;margin-top:6px;font-size:11px;opacity:.74;line-height:1.5}
+.prose.wide table{font-size:13.5px;margin-top:1em}
+.prose.wide th{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.75;border-bottom-color:currentColor}
+.prose.wide td:first-child{font:400 19px/1.3 var(--serif);width:38%}
+.prose.wide td:first-child a{text-decoration-color:var(--rule)}
+.page-publications .prose.wide td:first-child{width:55%}
+.prose.wide td:last-child{white-space:nowrap}
+.page-databases .prose.wide td:last-child,.page-lexcomputa td:last-child{white-space:normal}
+@media(max-width:740px){.shelf{grid-template-columns:repeat(2,1fr);gap:30px 18px}.prose.wide table,.prose.wide thead,.prose.wide tbody,.prose.wide tr,.prose.wide td{display:block;width:auto!important}.prose.wide thead{display:none}.prose.wide tr{border-bottom:1px solid var(--rule);padding:12px 0}.prose.wide td{border:0;padding:2px 0;white-space:normal!important}}

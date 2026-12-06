@@ -95,7 +95,8 @@ def for_subpage(fragment, P):
 def localise(fragment, P):
     """Links to pages that now live on this site point here instead of to Wix."""
     fragment = fragment.replace(f'href="{DOMAIN}/blog"', f'href="{P}blog/"')
-    fragment = fragment.replace(f'href="{DOMAIN}/disclaimer"', f'href="{P}disclaimer/"')
+    for pg in pages:  # text pages that now live on this site (disclaimer, publications, ...)
+        fragment = fragment.replace(f'href="{DOMAIN}/{pg["slug"]}"', f'href="{P}{pg["slug"]}/"')
     fragment = re.sub(rf'href="{re.escape(DOMAIN)}/post/([a-z0-9-]+)/?"', lambda m: f'href="{P}post/{m.group(1)}/"', fragment)
     if CONTACT:
         fragment = fragment.replace(f'href="{DOMAIN}/contact"', f'href="mailto:{CONTACT}"')
@@ -205,13 +206,21 @@ body = f'''<section class="section journal-index"><div class="wrap">
 <script>(()=>{{const b=[...document.querySelectorAll('.chip')],r=[...document.querySelectorAll('.jrow')],y=[...document.querySelectorAll('.jrows .year')];function f(c){{b.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.c===c)));r.forEach(x=>x.hidden=!!c&&x.dataset.c!==c);y.forEach(h=>{{let n=h.nextElementSibling,v=false;while(n&&!n.classList.contains('year')){{if(!n.hidden)v=true;n=n.nextElementSibling}}h.hidden=!v}})}}b.forEach(x=>x.addEventListener('click',()=>{{f(x.dataset.c);history.replaceState(null,'',x.dataset.c?'?category='+encodeURIComponent(x.dataset.c):location.pathname)}}));const q=new URLSearchParams(location.search).get('category');if(q)f(q)}})();</script>'''
 write('/blog/', shell(P, 'Journal — Digital Legal Studies', 'Reflections on legal developments through the lens of empirical inquiry and data.', '/blog', body))
 
-# text pages
+# text pages (optional front matter: section, intro, books)
+def book(b, P):
+    return (f'<li class="book"><img src="{P}{b["cover"].lstrip("/")}" alt="" loading="lazy" width="400" height="600"/>'
+            f'<cite>{e(b["title"])}</cite><small>{e(b.get("authors", ""))}{" · " + e(b["year"]) if b.get("year") else ""}</small></li>')
 for pg in pages:
     P = '../'
-    body = f'''<article class="section post"><div class="wrap">
-<div class="toprule"><span class="eyebrow">Digital Legal Studies</span><span class="eyebrow muted">{e(pg["title"])}</span></div>
-<header class="post-head"><h1>{inline(pg.get("display_title") or pg["title"])}</h1></header>
-<div class="prose">{rel_urls(md_html(pg["body"]), P)}</div></div></article>'''
+    books = ''
+    if pg.get('books'):
+        books = (f'<section class="shelf-wrap"><h2 class="shelf-h">{e(pg.get("books_heading", "Books"))}</h2>'
+                 f'<ul class="shelf">{"".join(book(b, P) for b in pg["books"])}</ul></section>')
+    intro = f'<p class="post-summary">{e(pg["intro"])}</p>' if pg.get('intro') else ''
+    body = f'''<article class="section post page-{pg["slug"]}"><div class="wrap">
+<div class="toprule"><a class="eyebrow" href="{P}#{'resources' if pg['slug'] in ('publications', 'databases') else pg['slug'] if pg['slug'] == 'lexcomputa' else 'home'}">{e(pg.get("section") or "Digital Legal Studies")}</a><span class="eyebrow muted">{e(pg["title"])}</span></div>
+<header class="post-head"><h1>{inline(pg.get("display_title") or pg["title"])}</h1>{intro}</header>
+{books}<div class="prose wide">{rel_urls(md_html(pg["body"]), P)}</div></div></article>'''
     write(f'/{pg["slug"]}/', shell(P, f'{pg["title"]} — Digital Legal Studies', pg.get('summary') or pg['title'], f'/{pg["slug"]}', body))
 
 # Old Wix addresses -> where that content now lives (GitHub Pages cannot send 301s; these pages redirect in the browser).
@@ -219,6 +228,8 @@ REDIRECTS = {'about': '#community', 'about-7-1': '#about', 'projects': '#researc
              'databases': '#resources', 'lexcomputa': '#lexcomputa', 'contact': '#contact', 'home': ''}
 for c in cats:
     REDIRECTS['blog/categories/' + re.sub(r'[^a-z0-9]+', '-', c.lower()).strip('-')] = 'blog/?category=' + c.replace('&', '%26').replace(' ', '%20')
+for old in [pg['slug'] for pg in pages]:
+    REDIRECTS.pop(old, None)  # a real page now lives at this address
 for old, target in REDIRECTS.items():
     P = '../' * (old.count('/') + 1)
     to = P + target
