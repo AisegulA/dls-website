@@ -4,10 +4,12 @@
   const entries = Array.isArray(window.DLS_PEOPLE) ? window.DLS_PEOPLE : [];
   const normalize = value => String(value || '').normalize('NFC').trim();
   const data = new Map(entries.map(entry => [normalize(entry.name), entry]));
+  // Portrait paths are relative to the site root (the folder above assets/), so they also work on /tr/.
+  const base = document.currentScript && document.currentScript.src ? new URL('..', document.currentScript.src).href : document.baseURI;
   const safeUrl = value => {
     if (typeof value !== 'string' || !value.trim()) return null;
     try {
-      const resolved = new URL(value, document.baseURI);
+      const resolved = new URL(value, base);
       return ['http:', 'https:', 'file:'].includes(resolved.protocol) ? resolved.href : null;
     } catch (_) { return null; }
   };
