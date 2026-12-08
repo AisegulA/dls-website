@@ -69,3 +69,9 @@ Bir dosyayı açıp sağ üstteki **kalem (Edit)** simgesine bas, değiştir, **
 | Sekme simgesi ve paylaşım görseli | `site/assets/icons/` |
 
 Emin olmadığın bir değişiklikte bana dosya adını söylemen yeterli; düzenlemeyi ben yaparım.
+
+## Türkçe sayfalar
+
+- **Türkçe ana sayfa (/tr/):** Metinler `content/tr/home.json` dosyasında; her satırda solda İngilizce, sağda Türkçe metin durur. Yalnızca sağ tarafı değiştir. İngilizce ana sayfadaki bir cümle değişirse derleme, eşleşmeyen satırı ekrana yazar.
+- **Türkçe notlar (/tr/notlar/):** `content/notlar/_sablon.md` dosyasını kopyala, yeni bir adla kaydet (örneğin `hukuk-ve-veri-1.md`), metni yaz. İlk not eklendiğinde Türkçe ana sayfadaki "Yazılar" bölümü İngilizce yazılar yerine son iki notu gösterir ve /tr/notlar/ sayfası kendiliğinden oluşur.
+- İngilizce yazılar çevrilmez; Türkçe ana sayfa onlara bağlantı verir.

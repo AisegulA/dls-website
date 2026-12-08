@@ -1,0 +1,487 @@
+{
+ "_note": "Türkçe ana sayfa (/tr/). Sol taraf ana sayfadaki İngilizce metnin birebir aynısıdır, sağ taraf Türkçesidir. Sağ tarafı istediğin gibi düzeltebilirsin. İngilizce metin değişirse derleme hangi satırın eşleşmediğini söyler.",
+ "title": [
+  "Digital Legal Studies — Where law meets data",
+  "Digital Legal Studies — Hukukun veriyle buluştuğu yer"
+ ],
+ "description": [
+  "Digital Legal Studies brings together research, methods, legal data and an international community of scholars.",
+  "Digital Legal Studies; araştırmayı, yöntemleri, hukuki veriyi ve uluslararası bir akademisyen topluluğunu bir araya getirir."
+ ],
+ "attributes": [
+  [
+   "Digital Legal Studies home",
+   "Digital Legal Studies ana sayfa"
+  ],
+  [
+   "Main navigation",
+   "Ana menü"
+  ],
+  [
+   "Mobile navigation",
+   "Mobil menü"
+  ],
+  [
+   "Abstract illustration of interconnected data patterns; not a measured dataset",
+   "Birbirine bağlı veri örüntülerinin soyut çizimi; ölçülmüş bir veri seti değildir"
+  ],
+  [
+   "Conceptual diagram connecting text, data and patterns",
+   "Metni, veriyi ve örüntüleri birbirine bağlayan kavramsal diyagram"
+  ],
+  [
+   "Royal Courts of Justice, London",
+   "Royal Courts of Justice, Londra"
+  ],
+  [
+   "The Padang and former Supreme Court building, Singapore",
+   "Padang ve eski Yüksek Mahkeme binası, Singapur"
+  ]
+ ],
+ "text": [
+  [
+   "Skip to content",
+   "İçeriğe geç"
+  ],
+  [
+   "About",
+   "Hakkında"
+  ],
+  [
+   "Research",
+   "Araştırma"
+  ],
+  [
+   "Resources",
+   "Kaynaklar"
+  ],
+  [
+   "People",
+   "İnsanlar"
+  ],
+  [
+   "Journal",
+   "Yazılar"
+  ],
+  [
+   "Connect ↗",
+   "İletişim ↗"
+  ],
+  [
+   "Connect",
+   "İletişim"
+  ],
+  [
+   "Methods",
+   "Yöntem"
+  ],
+  [
+   "Menu",
+   "Menü"
+  ],
+  [
+   "An independent international research initiative",
+   "Bağımsız, uluslararası bir araştırma girişimi"
+  ],
+  [
+   "Where law",
+   "Hukukun"
+  ],
+  [
+   "meets data.",
+   "veriyle buluştuğu yer."
+  ],
+  [
+   "An intellectual home for those exploring law through data, computation and interdisciplinary research.",
+   "Hukuku veri, hesaplama ve disiplinlerarası araştırma yoluyla inceleyenler için entelektüel bir yuva."
+  ],
+  [
+   "Discover DLS",
+   "DLS'i keşfedin"
+  ],
+  [
+   "Fig. 01 — The shape of inquiry",
+   "Şekil 01 — Sorgulamanın biçimi"
+  ],
+  [
+   "Conceptual study",
+   "Kavramsal çalışma"
+  ],
+  [
+   "Law   /   Evidence   /   Computation",
+   "Hukuk   /   Kanıt   /   Hesaplama"
+  ],
+  [
+   "Scroll to explore",
+   "Keşfetmek için kaydırın"
+  ],
+  [
+   "01 / About DLS",
+   "01 / DLS hakkında"
+  ],
+  [
+   "A different way of seeing law",
+   "Hukuka başka bir bakış"
+  ],
+  [
+   "Beyond the text.",
+   "Metnin ötesinde."
+  ],
+  [
+   "Towards evidence.",
+   "Kanıta doğru."
+  ],
+  [
+   "Digital Legal Studies is an independent academic initiative dedicated to empirical and computational approaches to law.",
+   "Digital Legal Studies, hukuka ampirik ve hesaplamalı yaklaşımlara adanmış bağımsız bir akademik girişimdir."
+  ],
+  [
+   "Through research, education and an open international community, we aim to make legal knowledge more accessible and reproducible. We collaborate across institutions while retaining our own academic identity.",
+   "Araştırma, eğitim ve açık, uluslararası bir topluluk aracılığıyla hukuki bilgiyi daha erişilebilir ve yeniden üretilebilir kılmayı amaçlıyoruz. Kendi akademik kimliğimizi koruyarak kurumlar arasında iş birliği yapıyoruz."
+  ],
+  [
+   "Our approach",
+   "Yaklaşımımız"
+  ],
+  [
+   "Independent.",
+   "Bağımsız."
+  ],
+  [
+   "Our research agenda and academic judgement remain our own.",
+   "Araştırma gündemimiz ve akademik yargımız bize aittir."
+  ],
+  [
+   "Open.",
+   "Açık."
+  ],
+  [
+   "Making research resources and methodological knowledge easier to discover.",
+   "Araştırma kaynaklarını ve yöntem bilgisini daha kolay bulunur kılmak."
+  ],
+  [
+   "Collaborative.",
+   "İş birliğine dayalı."
+  ],
+  [
+   "Creating space for scholars, practitioners and emerging researchers.",
+   "Akademisyenlere, uygulayıcılara ve genç araştırmacılara alan açmak."
+  ],
+  [
+   "02 / Research",
+   "02 / Araştırma"
+  ],
+  [
+   "Selected initiatives",
+   "Seçili girişimler"
+  ],
+  [
+   "Questions worth",
+   "Keşfetmeye"
+  ],
+  [
+   "exploring.",
+   "değer sorular."
+  ],
+  [
+   "Original DLS research and selected initiatives from the wider academic community are presented separately.",
+   "DLS'in özgün araştırmaları ile geniş akademik topluluktan seçilen girişimler ayrı ayrı sunulmaktadır."
+  ],
+  [
+   "DLS research · Proposed pilot",
+   "DLS araştırması · Önerilen pilot"
+  ],
+  [
+   "A small, source-linked comparative dataset of domestic judgments concerning ICSID awards, beginning with Spain-related cases. The proposed pilot distinguishes recognition, enforcement, execution and assignment. Research design in preparation; no public dataset or findings are claimed yet.",
+   "ICSID kararlarına ilişkin ulusal mahkeme kararlarından oluşan, kaynaklara bağlı, küçük ve karşılaştırmalı bir veri seti; İspanya ile ilgili davalarla başlıyor. Önerilen pilot; tanıma, tenfiz, icra ve devri birbirinden ayırır. Araştırma tasarımı hazırlık aşamasındadır; henüz kamuya açık bir veri seti ya da bulgu ileri sürülmemektedir."
+  ],
+  [
+   "Discuss the research",
+   "Araştırmayı konuşalım"
+  ],
+  [
+   "Selected external research initiatives",
+   "Seçili dış araştırma girişimleri"
+  ],
+  [
+   "Empirical study of case filtering at the European Court of Human Rights.",
+   "Avrupa İnsan Hakları Mahkemesi'nde başvuruların elenmesine ilişkin ampirik bir çalışma."
+  ],
+  [
+   "Natural language processing, machine reasoning and legal automation.",
+   "Doğal dil işleme, makine akıl yürütmesi ve hukuki otomasyon."
+  ],
+  [
+   "UNCTAD · International investment law",
+   "UNCTAD · Uluslararası yatırım hukuku"
+  ],
+  [
+   "Exploring treaty structures and provisions through systematic mapping.",
+   "Antlaşma yapılarını ve hükümlerini sistematik haritalama ile inceleme."
+  ],
+  [
+   "03 / Methodology",
+   "03 / Yöntem"
+  ],
+  [
+   "From text to knowledge",
+   "Metinden bilgiye"
+  ],
+  [
+   "Fig. 02 — Method as connection",
+   "Şekil 02 — Bağlantı olarak yöntem"
+  ],
+  [
+   "Illustration",
+   "Çizim"
+  ],
+  [
+   "New methods.",
+   "Yeni yöntemler."
+  ],
+  [
+   "Deeper understanding.",
+   "Daha derin kavrayış."
+  ],
+  [
+   "Legal questions remain at the centre. Digital methods offer additional ways to investigate them.",
+   "Merkezde hukuki sorular durur. Dijital yöntemler bu soruları incelemenin yeni yollarını sunar."
+  ],
+  [
+   "Empirical legal research",
+   "Ampirik hukuk araştırması"
+  ],
+  [
+   "Evidence",
+   "Kanıt"
+  ],
+  [
+   "Natural language processing",
+   "Doğal dil işleme"
+  ],
+  [
+   "Text",
+   "Metin"
+  ],
+  [
+   "Data visualisation",
+   "Veri görselleştirme"
+  ],
+  [
+   "Patterns",
+   "Örüntüler"
+  ],
+  [
+   "Machine learning",
+   "Makine öğrenmesi"
+  ],
+  [
+   "Models",
+   "Modeller"
+  ],
+  [
+   "04 / Resources",
+   "04 / Kaynaklar"
+  ],
+  [
+   "The reading room",
+   "Okuma odası"
+  ],
+  [
+   "Knowledge,",
+   "Bilgi,"
+  ],
+  [
+   "made accessible.",
+   "herkesin erişiminde."
+  ],
+  [
+   "Selected publications, datasets and tools for exploring the field.",
+   "Alanı keşfetmek için seçilmiş yayınlar, veri setleri ve araçlar."
+  ],
+  [
+   "I. Scholarship",
+   "I. Literatür"
+  ],
+  [
+   "Publications.",
+   "Yayınlar."
+  ],
+  [
+   "A curated collection of foundational and emerging scholarship in empirical and computational legal studies.",
+   "Ampirik ve hesaplamalı hukuk çalışmalarının temel ve yeni literatüründen seçilmiş bir derleme."
+  ],
+  [
+   "Explore the bibliography",
+   "Kaynakçayı inceleyin"
+  ],
+  [
+   "II. Data",
+   "II. Veri"
+  ],
+  [
+   "Databases.",
+   "Veri tabanları."
+  ],
+  [
+   "Research starting points for examining courts, treaties, regulation and legal systems through data.",
+   "Mahkemeleri, antlaşmaları, düzenlemeleri ve hukuk sistemlerini veriyle incelemek için başlangıç noktaları."
+  ],
+  [
+   "European Court of Human Rights",
+   "Avrupa İnsan Hakları Mahkemesi"
+  ],
+  [
+   "UNCTAD · Investment policy",
+   "UNCTAD · Yatırım politikası"
+  ],
+  [
+   "International investment disputes",
+   "Uluslararası yatırım uyuşmazlıkları"
+  ],
+  [
+   "Explore the data directory",
+   "Veri rehberini inceleyin"
+  ],
+  [
+   "Learning by doing",
+   "Yaparak öğrenmek"
+  ],
+  [
+   "Learn. Experiment. Discover.",
+   "Öğren. Dene. Keşfet."
+  ],
+  [
+   "A space for legal researchers to explore coding, data and computational methods through practical research, tutorials and planned workshops.",
+   "Hukuk araştırmacılarının kodlamayı, veriyi ve hesaplamalı yöntemleri uygulamalı araştırmalar, eğitim içerikleri ve planlanan atölyeler aracılığıyla keşfettiği bir alan."
+  ],
+  [
+   "Discover LexComputa",
+   "LexComputa'yı keşfedin"
+  ],
+  [
+   "A project to clean, segment and label Turkish court decisions for computational text research.",
+   "Türk mahkeme kararlarını hesaplamalı metin araştırması için temizleme, bölümleme ve etiketleme projesi."
+  ],
+  [
+   "Comparing national and EU-level judicial reasoning on sanctions enforcement with computationally assisted classification.",
+   "Yaptırımların uygulanmasına ilişkin ulusal ve AB düzeyindeki yargısal gerekçeleri hesaplama destekli sınıflandırmayla karşılaştırma."
+  ],
+  [
+   "Planned learning modules cover computational legal studies, Python, legal text preparation and building a dataset.",
+   "Planlanan modüller hesaplamalı hukuk çalışmalarını, Python'u, hukuki metin hazırlığını ve veri seti oluşturmayı kapsar."
+  ],
+  [
+   "Law & Regulation",
+   "Hukuk ve Düzenleme"
+  ],
+  [
+   "Comparative projects on data protection rules and investment treaty provisions.",
+   "Veri koruma kuralları ve yatırım antlaşması hükümleri üzerine karşılaştırmalı projeler."
+  ],
+  [
+   "06 / Community",
+   "06 / Topluluk"
+  ],
+  [
+   "People behind the ideas",
+   "Fikirlerin ardındaki insanlar"
+  ],
+  [
+   "Different minds.",
+   "Farklı zihinler."
+  ],
+  [
+   "A shared curiosity.",
+   "Ortak bir merak."
+  ],
+  [
+   "A growing international community of researchers and legal thinkers, connected by an interest in the possibilities of digital legal scholarship.",
+   "Dijital hukuk araştırmalarının olanaklarına duyduğu ilgiyle bir araya gelen, büyüyen uluslararası bir araştırmacı ve hukukçu topluluğu."
+  ],
+  [
+   "Research team",
+   "Araştırma ekibi"
+  ],
+  [
+   "Founder & Coordinator · University of Zurich",
+   "Kurucu ve Koordinatör · University of Zurich"
+  ],
+  [
+   "Advisory board",
+   "Danışma kurulu"
+  ],
+  [
+   "Looking ahead",
+   "İleriye bakış"
+  ],
+  [
+   "An intellectual",
+   "Entelektüel bir"
+  ],
+  [
+   "home.",
+   "yuva."
+  ],
+  [
+   "Our long-term ambition is to convene researchers through independent academic events, structured learning and collaborative research. Fellowship and conference programmes will be introduced when their academic and organisational foundations are ready.",
+   "Uzun vadeli hedefimiz, bağımsız akademik etkinlikler, yapılandırılmış eğitim ve ortak araştırmalar yoluyla araştırmacıları bir araya getirmek. Fellowship ve konferans programları, akademik ve kurumsal temelleri hazır olduğunda başlatılacaktır."
+  ],
+  [
+   "07 / Journal",
+   "07 / Yazılar"
+  ],
+  [
+   "Perspectives from DLS",
+   "DLS'ten bakışlar"
+  ],
+  [
+   "Law,",
+   "Hukuka,"
+  ],
+  [
+   "in perspective.",
+   "farklı bir açıdan."
+  ],
+  [
+   "Reflections on legal developments through the lens of empirical inquiry and data.",
+   "Hukuki gelişmelere ampirik araştırma ve veri merceğinden bakan değerlendirmeler. Yazılar İngilizcedir."
+  ],
+  [
+   "Read the DLS journal",
+   "DLS yazılarını okuyun"
+  ],
+  [
+   "08 / Connect",
+   "08 / İletişim"
+  ],
+  [
+   "The next conversation",
+   "Bir sonraki sohbet"
+  ],
+  [
+   "Good questions.",
+   "İyi sorular."
+  ],
+  [
+   "Better together.",
+   "Birlikte daha iyi."
+  ],
+  [
+   "Have a research idea, a resource to share or an interest in working together? We would love to hear from you.",
+   "Bir araştırma fikriniz, paylaşmak istediğiniz bir kaynak ya da birlikte çalışma isteğiniz mi var? Sizden haber almaktan memnuniyet duyarız."
+  ],
+  [
+   "Get in touch",
+   "Bize yazın"
+  ],
+  [
+   "Back to top ↑",
+   "Başa dön ↑"
+  ],
+  [
+   "Disclaimer & policies",
+   "Yasal uyarı ve politikalar"
+  ]
+ ]
+}
